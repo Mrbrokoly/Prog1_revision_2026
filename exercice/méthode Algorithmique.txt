@@ -1,0 +1,15 @@
+-Flux de contrôle:
+.Exécution séquentielle
+
+structure conditionnelle = type de structure conditionnelle:simple,alternative,imbriqué,  
+
+
+
+
+
+étape:
+
+Analyse de problème : entrées et sorties
+conception : ce qu'on doit utiliser avec la question comment?
+Pseudo code : Debut ...................... FIN
+Implementation

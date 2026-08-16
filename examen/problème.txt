@@ -1,0 +1,193 @@
+//echanger 
+
+/*
+etape 1 : analyse du probleme
+entrée : les valeurs permutées de deux éléments dans un tableau
+sortie : un tableau avec les nombres negatif en ordre inverse suivi des nombres positifs dans l'ordre normal
+etape 2 : conception
+on va échanger les éléments aux positions donnée en utilisant une variable temporaire 
+pour stocker l'une des valeurs pendant l'échange.
+Etape 3 : pseudo - code 
+Debut
+function echanger(tab, indexA, indexB)
+    si indexA < 0 ou indexA >= longueur de tab ou indexB < 0 ou indexB >= longueur de tab alors
+        retourner tab 
+fin 
+déclarer temp = tab[indexA)]
+    tab[indexA] = tab[indexB]
+    tab[indexB] = temp 
+    retourner tab 
+
+Fin function
+fin
+*/
+//etape 4 : implémentation Js
+
+function echanger(tab, indexA, indexB) {
+    if (indexA < 0 || indexA >= tab.length || indexB < 0 || indexB >= tab.length) {
+        return tab;
+    }
+    let temp = tab[indexA];
+    tab[indexA] = tab[indexB];
+    tab[indexB] = temp;
+    
+    return tab;
+}
+
+console.log(echanger([1, 2, 3, 4], 1, 2)); 
+
+
+
+
+/*
+etape 1 : analyse du probleme
+entrée : un tableau de nombre déjà trié
+sortie : renvoie le nombre de 1
+
+etape 2 : conception
+on va utiliser une sturcture conditionnelle simble pour verifier chaque element du tableau
+et un accumulateur pour compter le nombre de 1 à chaque itération si l'élément est égal à 1 on incrémente le compteur
+
+etape 3 : pseudo-code 
+Debut
+function NombreUn(tab)
+    déclarer compteur à 0
+    pour chaque element dans tab faire 
+        si element = 1 alors
+            incrémenter compteur
+        fin si
+    fin pour
+    retourner compteur
+    Fin function
+fin 
+*/
+//etape 4 : implémentation Js
+function NombreUn(tab) {
+    let compteur = 0;
+    for (const element of tab) {
+        if (element === 1) {
+            compteur++;
+        }   
+
+}
+return compteur;
+}
+
+console.log(NombreUn([1,0,1,1,1,1,1 ]));
+
+
+
+    /*
+    Etape 1 : Analyse du problème
+    Entrée : un tableau T
+    Sortie :T trié croissant
+    
+    Etape 2 : Conception
+    On va utiliser une structure itérative imbriqué 
+    le premier boucle c'est d'affecter chaque itération à un variable pour passer au deuximème boucle
+    la deuxième boucle  va trié par itération pour trouver le minimum 
+    et enfin échanger la valeur en utilisant la function echanger qu'on a déjà crée.
+    
+    Etape 3 : Pseudo-code
+    Début
+    function Ranger(T)
+        pour i de 0 à longueur(T) faire
+            minimum = i
+            pour j de i+1 à longueur(T) faire
+                si T[j] < T[minimum] alors
+                    minimum = j
+                fin si
+            fin pour
+            echanger(T, i, minimum)
+        fin pour
+        retourner T
+    Fin function
+    
+    
+        Fin
+    
+    Etape 4 : Implémentation JS
+    */
+function echanger(tab, a, b) {
+    let temp = tab[a];
+    tab[a] = tab[b];
+    tab[b] = temp;
+}
+
+
+    function ranger(T) {
+        for (let i = 0; i < T.length; i++) {
+            let minimum = i;
+            for (let j = i+1; j < T.length; j++) {
+              if (T[j] < T[minimum]) {
+                minimum = j
+                
+              }
+                
+            }
+            echanger(T,i,minimum)
+  
+        }
+        return T;
+
+
+    }
+
+    console.log(ranger([0, 1, 3, 4, 2, 1]));
+    
+
+
+
+/*
+analyse du probleme
+entrée : un tableau à deux dimensions
+sortie : un tableau trié par ligne
+etape 2 : conception
+on va utiliser une boucle pour parcourir chaque ligne du tableau 
+et pour chaque ligne on va utiliser une fonction de tri comme la fonction ranger pour trier les éléments de cette ligne
+etape 3 : pseudo-code 
+Debut
+function TriLignes(tab)
+    pour i de 0 à longueur(tab) faire
+        tab[i] = ranger(tab[i])
+    fin pour    
+    retourner tab
+Fin function
+fin
+ */
+function TriLignes(tab){
+function echanger(tab, a, b) {
+    let temp = tab[a];
+    tab[a] = tab[b];
+    tab[b] = temp;
+}
+
+
+    function ranger(T) {
+        for (let i = 0; i < T.length; i++) {
+            let minimum = i;
+            for (let j = i+1; j < T.length; j++) {
+              if (T[j] < T[minimum]) {
+                minimum = j
+                
+              }
+                
+            }
+            echanger(T,i,minimum)
+  
+        }
+        return T;
+
+
+    }
+
+
+    for(let i=0;i<tab.length;i++){
+        tab[i]=ranger (tab[i]);
+    }
+    return tab;
+
+
+
+
+}

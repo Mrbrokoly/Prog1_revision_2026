@@ -1,0 +1,43 @@
+
+import {
+  stock,
+  ajouterAppareil,
+  vendreAppareil,
+  reapprovisionner,
+  afficherInventaireComplet,
+  afficherEnStock
+} from './function.js';
+
+
+ajouterAppareil(1, "Iphone X");
+ajouterAppareil(2, "Iphone 16 Pro");
+ajouterAppareil(3, "Xiaomi 17");
+ajouterAppareil(4, "redmi 14 5G");
+ajouterAppareil(5, "Nokia");
+ajouterAppareil(6, "PS5");
+ajouterAppareil(7, "Airpods max");
+ajouterAppareil(8, "Apple watch");
+ajouterAppareil(9, "xbox");
+ajouterAppareil(10, "Asus rog");
+
+// ------- Scénario de test -------
+console.log(`Affichage initial = ${afficherInventaireComplet()}`);
+
+
+console.log(`(vendons 2, 3, 7)${vendreAppareil(2)} ${vendreAppareil(3)} ${vendreAppareil(7)} `);
+
+console.log(`Vente d'un produit déjà vendu (ID 2) = ${vendreAppareil(2)}`); // déjà vendu
+ 
+
+console.log(`ID inexistant (ID 99) = ${vendreAppareil(99)}`); // introuvable
+
+console.log(`Produits en stock = ${afficherEnStock()}`);
+
+
+console.log(`Réapprovisionnement = ${reapprovisionner(3)} ${reapprovisionner(99)}`);
+// remet le 3 en stock
+ // modèle inexistant
+
+
+
+console.log(`Inventaire final = ${afficherInventaireComplet()}`);

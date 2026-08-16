@@ -1,0 +1,11 @@
+{
+  "name": "blog-statique",
+  "version": "1.0.0",
+  "description": "Générateur de site web statique - Examen PROG1",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "node testEncodage.js"
+  }
+}

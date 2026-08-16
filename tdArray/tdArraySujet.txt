@@ -1,0 +1,27 @@
+- la  fonction sum qui étant donné un tableau de nombres, retourne la somme des éléments 
+de cette liste;
+- la fonction mean qui , étant donné un tableau non vide de nombres, retourne la moyenne des éléments de 
+cette liste
+- la fonction square qui , étant donné un tableau de nombres L, retourne la liste des carrés
+ des éléments de L;
+- la fonction variance qui étant donné un tableau non vide de nombres , renvoie la variance;
+- la fontion standardDeviation qui étant donné une liste non vide de nombres, renvoie l'écart-type 
+de la liste;
+
+Indications 
+- la variation est définie comme étant la différence entre la moyenne des carrés des éléments de 
+la liste;
+-l'écart-type est la racine carrée de la variance
+
+exemples d'entrée-sortie : 
+mean([12,14,15]) = 14.3333333
+square([3,8,5]) = [9,64,25]
+variance([1,9,7]) = 11.5555555555556
+standardDeviation([1,9,7]) = 3.399
+
+
+Exo 4: 
+On veut vérifier si un tableau d'entiers est bel et bien trié dans l'ordre croissant. Pour cela crée une 
+fonction isSorted qui va retouner true si le tableau fourni en paramètre est trié dans un ordre
+croissant et qui va retourner false sinon.
+

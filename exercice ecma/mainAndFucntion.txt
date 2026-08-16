@@ -1,0 +1,101 @@
+
+
+const stock = [];
+
+
+
+function ajouterAppareil(id, modele) {
+  if (stock.some(p => p.id === id)) {
+    console.log(`Impossible d'ajouter : l'ID ${id} existe déjà.`);
+    return;
+  }
+  const produit = { id: Number(id), modele: String(modele), enStock: true };
+  stock.push(produit);
+  console.log(`Ajouté : ${modele} (ID ${id})`);
+}
+
+function vendreAppareil(id) {
+  const p = stock.find(prod => prod.id === Number(id));
+  if (!p) {
+    console.log("Produit introuvable");
+    return;
+  }
+  if (!p.enStock) {
+    console.log("Produit déjà vendu");
+    return;
+  }
+  p.enStock = false;
+  console.log(`Vendu : ${p.modele} (ID ${p.id})`);
+}
+
+function reapprovisionner(id) {
+  const p = stock.find(prod => prod.id === Number(id));
+  if (!p) {
+    console.log("Produit introuvable");
+    return;
+  }
+  if (p.enStock) {
+    console.log(`Le produit ${p.modele} (ID ${p.id}) est déjà en stock.`);
+    return;
+  }
+  p.enStock = true;
+  console.log(`Réapprovisionné : ${p.modele} (ID ${p.id})`);
+}
+
+function afficherInventaireComplet() {
+  console.log("=== Inventaire complet ===");
+  if (stock.length === 0) {
+    console.log("(vide)");
+    return;
+  }
+  stock.forEach(p => {
+    console.log(`${p.modele} — ${p.enStock ? "En stock" : "Vendu"} (ID ${p.id})`);
+  });
+}
+
+function afficherEnStock() {
+  console.log("=== Produits en stock ===");
+  const enStock = stock.filter(p => p.enStock);
+  if (enStock.length === 0) {
+    console.log("(aucun produit en stock)");
+    return;
+  }
+  enStock.forEach(p => console.log(`${p.modele} (ID ${p.id})`));
+}
+
+//  test insertion
+ajouterAppareil(1, "Iphone X");
+ajouterAppareil(2, "Iphone 16 Pro");
+ajouterAppareil(3, "Xiaomi 17");
+ajouterAppareil(4, "redmi 14 5G");
+ajouterAppareil(5, "Nokia");
+ajouterAppareil(6, "PS5");
+ajouterAppareil(7, "Airpods max");
+ajouterAppareil(8, "Apple watch");
+ajouterAppareil(9, "xbox");
+ajouterAppareil(10, "Asus rog");
+
+// ------- Scénario de test -------
+
+console.log(`Affichage initial = ${afficherInventaireComplet()}`);
+
+
+console.log(`(vendons 2, 3, 7)${vendreAppareil(2)} ${vendreAppareil(3)} ${vendreAppareil(7)} `);
+
+console.log(`Vente d'un produit déjà vendu (ID 2) = ${vendreAppareil(2)}`); // déjà vendu
+ 
+
+console.log(`ID inexistant (ID 99) = ${vendreAppareil(99)}`); // introuvable
+
+console.log(`Produits en stock = ${afficherEnStock()}`);
+
+
+console.log(`Réapprovisionnement = ${reapprovisionner(3)} ${reapprovisionner(99)}`);
+// remet le 3 en stock
+ // modèle inexistant
+
+
+
+console.log(`Inventaire final = ${afficherInventaireComplet()}`);
+
+ 

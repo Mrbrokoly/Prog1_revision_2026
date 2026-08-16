@@ -1,0 +1,65 @@
+export const stock = [];
+
+export function ajouterAppareil(id, modele) {
+  if (stock.some(p => p.id === id)) {
+    console.log(`Impossible d'ajouter : l'ID ${id} existe déjà.`);
+    return;
+  }
+  const produit = { id: Number(id), modele: String(modele), enStock: true };
+  stock.push(produit);
+  console.log(`Ajouté : ${modele} (ID ${id})`);
+}
+
+// Vendre un appareil
+export function vendreAppareil(id) {
+  const p = stock.find(prod => prod.id === Number(id));
+  if (!p) {
+    console.log("Produit introuvable");
+    return;
+  }
+  if (!p.enStock) {
+    console.log("Produit déjà vendu");
+    return;
+  }
+  p.enStock = false;
+  console.log(`Vendu : ${p.modele} (ID ${p.id})`);
+}
+
+
+// Réapprovisionner
+export function reapprovisionner(id) {
+  const p = stock.find(prod => prod.id === Number(id));
+  if (!p) {
+    console.log("Produit introuvable");
+    return;
+  }
+  if (p.enStock) {
+    console.log(`Le produit ${p.modele} (ID ${p.id}) est déjà en stock.`);
+    return;
+  }
+  p.enStock = true;
+  console.log(`Réapprovisionné : ${p.modele} (ID ${p.id})`);
+}
+
+// Afficher inventaire complet
+export function afficherInventaireComplet() {
+  console.log("=== Inventaire complet ===");
+  if (stock.length === 0) {
+    console.log("(vide)");
+    return;
+  }
+  stock.forEach(p => {
+    console.log(`${p.modele} — ${p.enStock ? "En stock" : "Vendu"} (ID ${p.id})`);
+  });
+}
+
+// Afficher seulement en stock
+export function afficherEnStock() {
+  console.log("=== Produits en stock ===");
+  const enStock = stock.filter(p => p.enStock);
+  if (enStock.length === 0) {
+    console.log("(aucun produit en stock)");
+    return;
+  }
+  enStock.forEach(p => console.log(`${p.modele} (ID ${p.id})`));
+}
